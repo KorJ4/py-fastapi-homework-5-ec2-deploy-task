@@ -37,6 +37,8 @@ Before you begin, ensure you have the following:
 - `commands/generate_env.sh` creates `.env` and `docker/nginx/.env` with random secrets.
 - `commands/bootstrap_ec2.sh` runs the Linux, Docker and launch steps of this guide on a fresh Ubuntu 24.04
   instance (it can be passed as EC2 user data).
+- `commands/launch_ec2.sh` creates the key pair, security group, instance (with the bootstrap script as user data)
+  and Elastic IP from AWS CloudShell.
 - `commands/deploy.sh` finds the project directory itself.
 - `.github/workflows/prod-smoke.yml` starts the production stack in CI and checks the API through nginx.
 
