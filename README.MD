@@ -29,6 +29,17 @@ Before you begin, ensure you have the following:
 - **Security Best Practices:** Always follow security best practices, such as restricting SSH access to trusted IP addresses and regularly updating your instance.
 - **Resource Management:** Monitor your instance's performance and resource usage to ensure optimal operation.
 
+### Changes in This Fork
+
+- `minio/minio` is no longer published on Docker Hub, so MinIO is built from the Alpine package (`docker/minio/Dockerfile`).
+- In `docker-compose-prod.yml` only nginx (port 80) listens on public interfaces; databases, MinIO, MailHog,
+  pgAdmin and mongo-express are bound to `127.0.0.1` (reach them through an SSH tunnel).
+- `commands/generate_env.sh` creates `.env` and `docker/nginx/.env` with random secrets.
+- `commands/bootstrap_ec2.sh` runs the Linux, Docker and launch steps of this guide on a fresh Ubuntu 24.04
+  instance (it can be passed as EC2 user data).
+- `commands/deploy.sh` finds the project directory itself.
+- `.github/workflows/prod-smoke.yml` starts the production stack in CI and checks the API through nginx.
+
 ---
 
 ## Project Directory Structure
