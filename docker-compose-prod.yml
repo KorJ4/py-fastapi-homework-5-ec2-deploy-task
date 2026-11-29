@@ -157,11 +157,13 @@ services:
     volumes:
       - mongo_data:/data/db
     healthcheck:
-      test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping')" ]
+      test: [ "CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')" ]
+      # mongosh itself needs several seconds to start on a small instance,
+      # so the check gets more time than the other services
       interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
+      timeout: 20s
+      retries: 10
+      start_period: 60s
     networks:
       - theater_network
 

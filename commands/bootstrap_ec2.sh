@@ -54,6 +54,11 @@ cd "$APP_DIR"
 sudo -u "$APP_USER" env API_USER="${API_USER:-}" API_PASSWORD="${API_PASSWORD:-}" bash commands/generate_env.sh
 
 echo "==> Containers"
-docker compose -f docker-compose-prod.yml up -d --build
+# On the first boot the images are built while the CPU is busy, so a health check can time out;
+# the second run starts the services that were left waiting.
+if ! docker compose -f docker-compose-prod.yml up -d --build; then
+    sleep 30
+    docker compose -f docker-compose-prod.yml up -d
+fi
 
 echo "==> Done. The API is available on port 80 of this instance."
